@@ -1,0 +1,27 @@
+#include <iostream>
+using namespace std;
+const int N=4;
+double sumColumn(const double m[][N], int rowSize, int columnIndex) {
+    double sum = 0;
+    for (int i = 0; i < rowSize; i++) {
+        sum += m[i][columnIndex];
+    }
+    return sum;
+}
+int main() {
+    int num_rows;
+    cout << "Enter the number of rows in the matrix: ";
+    cin >> num_rows;
+    double m[num_rows][N];
+    for (int i = 0; i < num_rows; i++) {
+        for (int j = 0; j < N; j++) {
+            cin >> m[i][j];
+        }
+    }
+    for (int i = 0; i < N; i++) {
+        cout << "sum of column "<<i<<"="<<sumColumn(m, i, i) << endl;
+
+    }
+    cout << endl;
+    return 0;
+}
